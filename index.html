@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awakening Social Sessions | Umthandazo - An Ode to God</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Scheme from Your Images */
+        :root {
+            /* PRIMARY COLORS (from your posters) */
+            --grey: #3D4241;      /* Main background - from flyer edges */
+            --black: #020301;           /* Secondary dark - from some text areas */
+            --light-grey: #8B8A7C;           /* Accent gold - from "Umthandazo" text */
+            --cream: #CDBFA2;          /* Light background - from poster background */
+            --dark-blue: #2D2A23;       /* Earth tone - from some graphic elements */
+            --white: #FEFEFE;
+            --black: #0B0C08;
+            --dark-white: #DDDFDB;         /* Secondary accent - from some highlights */
+            
+            /* SUPPORTING COLORS */
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-text: #333333;
+            --medium-text: #666666;
+            
+            /* ASSIGNMENT */
+            --header-bg: var(--deep-blue);
+            --hero-bg: var(--deep-blue);
+            --accent: var(--gold);
+            --light-bg: var(--cream);
+            --dark-bg: var(--navy);
+            --highlight: var(--rich-red);
+            --secondary-accent: var(--bronze);
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--deep-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--deep-blue);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--header-bg);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        .theme-tag {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.85));
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 12rem 0 6rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--highlight);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-style: italic;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .event-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto 4rem;
+        }
+
+        .info-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .info-icon {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Intro Section */
+        .intro {
+            background-color: var(--light-bg);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--deep-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+
+        .intro-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+        }
+
+        .intro-content p {
+            margin-bottom: 1.8rem;
+        }
+
+        /* Theme Section */
+        .theme-section {
+            background-color: var(--dark-bg);
+            color: var(--white);
+        }
+
+        .theme-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .theme-title {
+            color: var(--accent);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .theme-meaning {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--cream);
+            opacity: 0.9;
+        }
+
+        .theme-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .theme-pillars {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .pillar {
+            background-color: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            min-width: 150px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .pillar i {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Highlights Section */
+        .highlights {
+            background-color: var(--light-bg);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .highlight-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border-top: 4px solid var(--accent);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .highlight-icon {
+            background-color: var(--accent);
+            color: var(--deep-blue);
+            font-size: 2.2rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .highlight-content {
+            padding: 2rem;
+        }
+
+        .highlight-content h3 {
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Newsletter Banner */
+        .newsletter-banner {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--navy) 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .newsletter-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 2rem auto 0;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 4px;
+            border: none;
+            font-size: 1rem;
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .newsletter-form input:focus {
+            outline: 2px solid var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--deep-blue);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .footer-tagline {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            opacity: 1;
+        }
+
+        .footer-contact p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            color: var(--deep-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .partner-logos span {
+            background-color: rgba(255,255,255,0.05);
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Color Legend (for reference - can be removed) */
+        .color-legend {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            font-size: 0.8rem;
+            max-width: 200px;
+            display: none; /* Set to 'block' to show color guide */
+        }
+
+        .color-legend h4 {
+            margin-bottom: 10px;
+            color: var(--deep-blue);
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .color-swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            margin-right: 8px;
+            border: 1px solid #ddd;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .theme-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--deep-blue);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                transition: var(--transition);
+                gap: 1.5rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hero {
+                padding: 10rem 0 4rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .event-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-padding {
+                padding: 3rem 0;
+            }
+            
+            .theme-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Color Legend (Remove in production) -->
+    <div class="color-legend">
+        <h4>Color Palette from Your Images:</h4>
+        <div class="color-item">
+            <div class="color-swatch" style="background-color: #1a1a2e;"></div>
+            <span>Deep Blue (Background)</span>
+        </div>
+        <div class="color-item">
+            <div class="color-swatch" style="background-color: #d4af37;"></div>
+            <span>Gold (Accent - Umthandazo)</span>
+        </div>
+        <div class="color-item">
+            <div class="color-swatch" style="background-color: #f8f0e3;"></div>
+            <span>Cream (Light BG)</span>
+        </div>
+        <div class="color-item">
+            <div class="color-swatch" style="background-color: #8b0000;"></div>
+            <span>Rich Red (Highlights)</span>
+        </div>
+        <div class="color-item">
+            <div class="color-swatch" style="background-color: #0f3460;"></div>
+            <span>Navy (Secondary)</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-container">
+                    <div class="main-logo">AWAKENING SOCIAL SESSIONS</div>
+                    <div class="theme-tag">Umthandazo - An Ode to God</div>
+                </div>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/programme">Programme</a></li>
+                    <li><a href="/artists">Artists</a></li>
+                    <li><a href="/stalls">Stalls</a></li>
+                    <li><a href="/tickets">Tickets</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">2026 EDITION</div>
+            <h1 class="hero-title">AWAKENING SOCIAL SESSIONS</h1>
+            <p class="hero-tagline">Where art becomes a shared act of reflection, prayer becomes gathering, and gathering becomes awakening.</p>
+            
+            <div class="event-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                    </div>
+                    <p>20–21 March 2026</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                    </div>
+                    <p>Duggan-Cronin Gallery<br>Kimberley</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                    </div>
+                    <h3>Day 1</h3>
+                    <p>Exhibition Opening<br>(Free RSVP)</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                    </div>
+                    <h3>Day 2</h3>
+                    <p>Sonic & Live Programme<br>(Tickets)</p>
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="/tickets" class="btn btn-primary">RSVP for Opening (Free)</a>
+                <a href="/tickets" class="btn btn-secondary">Buy Day 2 Tickets</a>
+                <a href="/artists" class="btn btn-secondary">Apply as Artist</a>
+                <a href="/stalls" class="btn btn-secondary">Book a Stall</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro section-padding">
+        <div class="container">
+            <h2 class="section-title">A Curated Arts & Cultural Platform</h2>
+            <div class="intro-content">
+                <p><strong>Awakening Social Sessions</strong> is a curated arts and cultural platform developed by Awakening Creative Projects. We create intentional spaces where visual art, sound, performance, and dialogue intersect to explore spirituality, memory, dignity, and social reflection.</p>
+                <p>Rooted in accessibility and inclusion, we bring artists and audiences together in professionally curated environments while remaining grounded in community engagement and cultural dialogue.</p>
+                <p>Presented during the Human Rights Day period, our 2026 edition <strong>Umthandazo</strong> affirms dignity, freedom of expression, cultural identity, and the right to creative participation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme Section -->
+    <section class="theme-section section-padding">
+        <div class="container">
+            <div class="theme-container">
+                <h2 class="theme-title">Umthandazo</h2>
+                <p class="theme-meaning">(Prayer: A Human Expression)</p>
+                <div class="theme-description">
+                    <p>Our 2026 theme understands prayer not only as a religious act, but as a deeply human expression of hope, grief, gratitude, surrender, resistance, and renewal.</p>
+                    <p>Through visual art, sound, and performance, artists explore prayer as something lived—spoken and unspoken, personal and collective.</p>
+                </div>
+                
+                <div class="theme-pillars">
+                    <div class="pillar">
+                    <p>Hope & Gratitude</p>
+                    </div>
+                    <div class="pillar">
+                        <p>Grief & Surrender</p>
+                    </div>
+                    <div class="pillar">
+                        <p>Resistance</p>
+                    </div>
+                    <div class="pillar">
+                        <p>Renewal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights section-padding">
+        <div class="container">
+            <h2 class="section-title">Why It Matters</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                     </div>
+                    <div class="highlight-content">
+                        <h3>Community Gathering</h3>
+                        <p>Creates space for reflection, dialogue, and collective presence. Invites communities to gather, listen, and witness one another through art.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Artist Empowerment</h3>
+                        <p>Provides paid participation opportunities, professional platforms, and network access for emerging and young Northern Cape creatives.</p>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                       </div>
+                    <div class="highlight-content">
+                        <h3>Cultural Impact</h3>
+                        <p>Strengthens cultural participation, supports local artists, and contributes to Kimberley's cultural landscape and creative tourism.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Banner -->
+    <section class="newsletter-banner">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay in the Awakening</h2>
+                <p>Subscribe for artist spotlights, event updates, and exclusive content from Awakening Social Sessions.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <p class="form-message" id="formMessage" style="margin-top: 1rem; display: none;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">AWAKENING SOCIAL SESSIONS</div>
+                    <p>A curated arts and cultural platform exploring spirituality, memory, dignity, and social reflection.</p>
+                    <p class="footer-tagline">Umthandazo - An Ode to God | 2026 Edition</p>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/about">About Umthandazo</a></li>
+                        <li><a href="/programme">Programme Schedule</a></li>
+                        <li><a href="/artists">Call for Artists</a></li>
+                        <li><a href="/stalls">Call for Stalls</a></li>
+                        <li><a href="/tickets">Tickets & RSVP</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact & Enquiries</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Duggan-Cronin Gallery, Kimberley</p>
+                    <p><i class="fas fa-calendar-alt"></i> 20–21 March 2026</p>
+                    <p><i class="fas fa-envelope"></i> awakeningsocialsessions@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 060 498 3032 (Tshepo)</p>
+                    <p><i class="fas fa-hashtag"></i> #Umthandazo #AnOdeToGod</p>
+                </div>
+            </div>
+            
+            <div class="partner-logos">
+                <span>McGregor Museum</span>
+                <span>National Arts Council</span>
+                <span>Presidential Employment Stimulus</span>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Awakening Social Sessions: Umthandazo – An Ode to God. All rights reserved.</p>
+                <p>Presented by Awakening Creative Projects.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Newsletter Form Submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        const formMessage = document.getElementById('formMessage');
+        
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                
+                formMessage.textContent = `Thank you! You'll receive updates at: ${email}`;
+                formMessage.style.color = '#d4af37';
+                formMessage.style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]')
